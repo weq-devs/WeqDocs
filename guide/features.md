@@ -224,6 +224,7 @@
 | 功能 | 稳定 ID | 支持端 | 入口或条件 | 关联工具 |
 | --- | --- | --- | --- | --- |
 | 设置 · [说明](./settings.md) | `settings.workspace` | 桌面、Web、Remote | 主导航；手机更多 | — |
+| 总览 | `settings.page.overview` | 桌面、Web、Remote | 设置 / 总览 | — |
 | 联系人名片 | `settings.page.contact-card` | 桌面、Web、Remote | 设置 / 外观 / 联系人名片 | — |
 | 主题与布局 | `settings.page.appearance` | 桌面、Web、Remote | 设置 / 外观 / 主题与布局 | — |
 | 通知与提醒 | `settings.page.global` | 桌面、Web、Remote | 设置 / 通用 / 通知与提醒 | — |
