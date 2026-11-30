@@ -175,10 +175,20 @@
 | 名片显示与顺序 | `contact-card-order` |  | 名片显示与顺序（全局） |
 | 全部字段 | `contact-card-all` |  |  |
 | 群内资料 | `contact-card-group-fields` |  |  |
-| 当前 QQ 秀 | `contact-card-qqShow` |  |  |
+| 头像 | `contact-card-avatar` |  |  |
 | 头像挂件 | `contact-card-pendant` |  |  |
-| 当前签名 | `contact-card-signature` |  |  |
+| 昵称 | `contact-card-nickname` |  |  |
+| 在线状态 | `contact-card-status` |  |  |
+| 好友关系 | `contact-card-friendRelationship` |  |  |
+| 好友分组 | `contact-card-category` |  |  |
+| 账号身份（机器人、企业用户） | `contact-card-accountIdentity` |  |  |
 | 签名更新时间 | `contact-card-signatureUpdated` |  |  |
+| 备注 | `contact-card-remark` |  |  |
+| QQ 号 | `contact-card-qqNumber` |  |  |
+| QID | `contact-card-qid` |  |  |
+| UID | `contact-card-uid` |  |  |
+| 当前签名 | `contact-card-signature` |  |  |
+| 当前 QQ 秀 | `contact-card-qqShow` |  |  |
 | 性别 | `contact-card-gender` |  |  |
 | 年龄 | `contact-card-age` |  |  |
 | 生日 | `contact-card-birthday` |  |  |
@@ -190,9 +200,7 @@
 | 职业 | `contact-card-occupation` |  |  |
 | 标签 | `contact-card-labels` |  |  |
 | 精选图片 | `contact-card-photos` |  |  |
-| 在线状态 | `contact-card-status` |  |  |
 | 共同关系 | `contact-card-common` |  |  |
-| 好友分组 | `contact-card-category` |  |  |
 | QQ 亲密度 | `contact-card-intimacy` |  |  |
 | 关系标签 | `contact-card-relations` |  |  |
 | 互动标识摘要 | `contact-card-marks` |  |  |
@@ -200,17 +208,21 @@
 | QQ 等级 | `contact-card-level` |  |  |
 | QQ 能量值 | `contact-card-energy` |  |  |
 | 累计获赞 | `contact-card-likes` |  |  |
-| QID | `contact-card-qid` |  |  |
-| UID | `contact-card-uid` |  |  |
 | 公司 | `contact-card-company` |  |  |
 | 邮箱 | `contact-card-email` |  |  |
 | 个人说明 | `contact-card-description` |  |  |
 | 好友添加信息 | `contact-card-friendClue` |  |  |
 | 机器人简介 | `contact-card-botDescription` |  |  |
 | 机器人功能 | `contact-card-botFeatures` |  |  |
+| 群昵称 | `contact-card-groupNickname` |  |  |
+| 专属头衔 | `contact-card-groupTitle` |  |  |
+| 群角色 | `contact-card-groupRole` |  |  |
+| 退群状态 | `contact-card-leftGroup` |  |  |
 | 群等级 | `contact-card-groupLevel` |  |  |
 | 入群时间 | `contact-card-joinedAt` |  |  |
 | 最后群发言时间 | `contact-card-lastSpeakAt` |  |  |
+| 禁言截止 | `contact-card-muteUntil` |  |  |
+| 历史称呼 | `contact-card-senderNameHistory` |  |  |
 
 ## 聊天
 
