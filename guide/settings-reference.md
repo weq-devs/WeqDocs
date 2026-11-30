@@ -293,6 +293,7 @@
 | QQ 在线能力 | `full-features` | 功能差异、在线能力受限、在线能力、漫游消息、发送消息 |  |
 | 启用方式 | `full-feature-routes` | 原版 QQ、读取路线、QQ 在线能力启用 |  |
 | 启用 QQ 在线能力 | `auto-full-mode` | 自动启用 QQ 在线能力、自动读取 QQ 内存 | QQ 能力档位（全局） |
+| 签名方式 | `qq-signing-mode` | QQ 协议签名、VM、sign_core、RVA | 签名方式（全局） |
 | QQ 调试副本 | `qq-debug-copy` | SIP、不关闭 SIP、副本更新、调试读取 |  |
 | 连接本机 QQ | `qq-proxy-connection` | 代理连接、QQ 代理连接、本机 QQ 同步、QQ 同步代理、代理端口、设置代理、同步与实时更新、通过 QQ 代理加速实时更新、代理实时接收消息、消息直推、自动同步本人消息与已读、补投本人消息 |  |
 | 状态提醒 | `qq-status-reminders` |  |  |
