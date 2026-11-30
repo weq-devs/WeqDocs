@@ -21,7 +21,7 @@
 
 `readonlyConversationPage` 接受公众号 `peerUid` 或服务号 `appId`，支持最新页、历史游标、新消息方向和消息锚点，默认每页 50 条。游标复用数据库的序号、发送时间与消息 ID 组合，保留重号、零/NULL 序号和负消息 ID。
 
-目录、完整消息页、媒体扫描和正式导出不再仅保留 Ark；文本、图片、混合元素、无 prompt 的 Ark 及未知元素都不应因此消失。`listOfficialAccountArkFeed`、`listServiceAccountArkFeed` 仍保留旧接口语义，完整会话不调用它们。
+目录、完整消息页、媒体扫描和正式导出不再仅保留 Ark；文本、图片、混合元素、无 prompt 的 Ark 及未知元素都不应因此消失。公众号与服务号的完整消息页统一使用 `account.readonlyConversationPage`。
 
 `searchReadonlyConversation` 在实际来源中分页检索，不能用前端已加载窗口代替完整记录。精确导出冻结来源和消息 ID；服务号使用 appId 分区，频道使用 nodeId，不能退化为普通私聊导出。
 
