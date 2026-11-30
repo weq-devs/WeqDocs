@@ -182,11 +182,11 @@
 | 年龄 | `contact-card-age` |  |  |
 | 生日 | `contact-card-birthday` |  |  |
 | 星座 | `contact-card-constellation` |  |  |
+| 所在地 | `contact-card-region` |  |  |
 | 生肖 | `contact-card-zodiac` |  |  |
 | 血型 | `contact-card-bloodType` |  |  |
-| 所在地 | `contact-card-region` |  |  |
-| 职业 | `contact-card-occupation` |  |  |
 | 学校 | `contact-card-school` |  |  |
+| 职业 | `contact-card-occupation` |  |  |
 | 标签 | `contact-card-labels` |  |  |
 | 精选图片 | `contact-card-photos` |  |  |
 | 在线状态 | `contact-card-status` |  |  |
@@ -201,9 +201,9 @@
 | 累计获赞 | `contact-card-likes` |  |  |
 | QID | `contact-card-qid` |  |  |
 | UID | `contact-card-uid` |  |  |
-| 个人说明 | `contact-card-description` |  |  |
 | 公司 | `contact-card-company` |  |  |
 | 邮箱 | `contact-card-email` |  |  |
+| 个人说明 | `contact-card-description` |  |  |
 | 好友添加信息 | `contact-card-friendClue` |  |  |
 | 机器人简介 | `contact-card-botDescription` |  |  |
 | 机器人功能 | `contact-card-botFeatures` |  |  |
