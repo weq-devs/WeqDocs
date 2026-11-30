@@ -108,11 +108,11 @@
 
 | 设置或入口 | 稳定 ID | 搜索别名 | 页面恢复字段 |
 | --- | --- | --- | --- |
+| 增强包更新 | `update-badge` |  | 增强包更新（全局） |
+| 软件更新 | `software-update-badge` |  | 软件更新（全局） |
 | 进行中任务 | `task-running-badge` |  | 进行中任务（全局） |
 | 已完成任务 | `task-result-badge` |  | 已完成任务（全局） |
 | 官方公告 | `official-announcement-badge` |  | 官方公告（全局） |
-| 增强包更新 | `update-badge` |  | 增强包更新（全局） |
-| 软件更新 | `software-update-badge` |  | 软件更新（全局） |
 | 邮箱导航未读角标 | `mail-unread-badge` | 显示未读邮件数、在邮箱图标上显示红点、邮箱红点 | 邮箱导航未读角标（全局）；邮箱导航未读角标（全局） |
 | 消息导航未读角标 | `message-unread-badge` | 消息图标红点、显示消息汇总红点、未读红点 | 消息导航未读角标（全局） |
 | 联系人导航未读角标 | `contact-navigation-badge` | 联系人红点 | 联系人导航未读角标（全局） |
