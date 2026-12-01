@@ -14,7 +14,7 @@ yay -S weq-bin
 
 | 路径 | 内容 |
 | --- | --- |
-| `/opt/weq/` | 完整的应用目录（`@weqdesktop` + `resources/` + `native/`） |
+| `/opt/weq/` | 完整的应用目录（`weq` + `resources/` + `native/`） |
 | `/usr/bin/weq` | 启动入口（导出 `WEQ_PACKAGE_MANAGED=1` 后转调真实二进制） |
 | `/usr/share/applications/weq.desktop` | 桌面菜单项 |
 | `/usr/share/pixmaps/weq.png` | 图标 |
