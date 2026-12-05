@@ -23,7 +23,7 @@ WEQ_LOG_LEVEL=debug WEQ_LOG_SCOPES=trpc,media-download,database pnpm dev
 WEQ_LOG_CONSOLE=0 pnpm dev
 ```
 
-默认 INFO 聚焦启动、账号、连接变化、媒体汇总和服务状态，不镜像其他模块全部历史 INFO。
+默认 INFO 聚焦启动、账号、连接变化和服务状态，不镜像其他模块全部历史 INFO。
 指定模块或使用 DEBUG 级别可查看其他模块的现有日志；WARN / ERROR 仍遵循最低级别。
 配置错误回落对应默认值，并提示一次。
 
@@ -74,7 +74,6 @@ DEBUG 补充短关联 ID 与有界诊断摘要。耗时自动使用 ms / s，大
 
 ```text
 19:44:23 WARN  trpc  慢请求  account.getUnreadInfos  耗时 2.28s
-19:44:24 INFO  media-download  媒体下载汇总  耗时 930ms  共 12  来源 外部 rkey
 19:44:53 WARN  trpc  慢请求汇总  account.getUnreadInfos  近 30 秒 12 次  耗时 1.01～2.28s，均值 1.35s
 ```
 
@@ -87,7 +86,7 @@ DEBUG 补充短关联 ID 与有界诊断摘要。耗时自动使用 ms / s，大
 - 参数校验、未登录、维护期间拒绝请求、业务前置条件与取消为 DEBUG；取消的 `outcome` 为 `cancelled`。在线探测超时、明确的远端业务拒绝及读取请求的网络故障为 WARN；未知失败、数据库故障、进程退出及写操作结果不明仍为 ERROR。同一异常在共用入口和 HTTP/WS 回调之间不重复打印堆栈，传输层独有错误仍会上报。
 - 预期状态在产生错误的位置使用 `OperationError` 或结构化错误码标记，日志入口有界遍历 `cause`，不按中文文案匹配。凭据链返回不可用时由上层请求或后台任务统一告警，底层仅保留 DEBUG；编程错误仍保留 ERROR。
 - 原生 OIDB 明确拒绝使用 WARN，传输与应答解码异常保留 ERROR；普通内存扫描未取得物料时先使用 WARN，仍可由上层尝试其他读取路径。裸包发送和密钥探测不在返回边界重复记录同一次失败。
-- 媒体命中缓存、逐图成功和单次尝试为 DEBUG；成功路径按来源每 5 秒汇总次数、失败数、累计耗时。最终失败包含媒体散列标识和各阶段原因计数，不打印 fileToken 或 rkey。禁止在线请求或运行态失活不作为最终失败告警。
+- 媒体命中缓存、逐图成功和单次尝试为 DEBUG；成功路径按来源每 5 秒汇总次数、失败数、累计耗时写入文件日志，默认不镜像到终端（需查看时通过 `WEQ_LOG_SCOPES=media-download` 或 `WEQ_LOG_LEVEL=debug` 开启）。最终失败包含媒体散列标识和各阶段原因计数，不打印 fileToken 或 rkey。禁止在线请求或运行态失活不作为最终失败告警。
 - 数据库 `jsQueueWaitMs` 和 `nativePromiseAwaitMs` 独立计量，默认告警仅按原生等待超过 500 毫秒的实际操作生成，不逐条报告被拖住的排队查询。原生等待包含原生异步等待，**不是纯 SQL 执行耗时**。慢样本始终附带匿名查询指纹和源码调用点；普通快查询不展开调用栈或计算指纹。`WEQ_DATABASE_DIAGNOSTICS` 仅控制完整的有界逐查询历史。
 - 定向诊断可通过 `observeSlowDatabaseOperations(observer, thresholdMs)` 独立订阅更低阈值的样本；默认日志订阅仍使用 500ms，各订阅分别过滤，不因诊断采样而增加普通告警。
 - 主应用开发版的未处理异常与 Promise rejection 通过显式日志桥接上报；不全量转发 DevTools console。渲染进程异常退出沿用现有恢复入口记录。
