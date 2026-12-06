@@ -124,7 +124,7 @@ WeQ 仅显式诊断调用内存路径，不接管数据库小表角标；来源�
 `pskeyDomains` 走的是**同一条登录连接**、属尽力而为：取不到只记日志，不会让登录失败。
 **一个域名一轮请求**（服务端一轮只回一个域，真机抓包里客户端也每轮只带一个域），所以两个域就是两轮
 `0x102a_0`。WeQ 侧默认要 `vip.qq.com`（首页装扮 `zb.vip.qq.com` 用）与 `qzone.qq.com`
-（QQ 空间 Web cgi / 空间窗口用）。
+（QQ 空间 Web CGI / 空间窗口用），另取 `pd.qq.com`（QQ 频道）。
 
 `onEvent(err, event)` 推送进度：`state`（阶段文案）、`unusual-device`（异常设备需确认，
 带 `unusualDeviceCheckSig` / `unusualDeviceQrSig` / `uinToken`）、`qr-code`
@@ -132,45 +132,41 @@ WeQ 仅显式诊断调用内存路径，不接管数据库小表角标；来源�
 
 ### 3.2 ptlogin2 凭据与邮箱会话
 
-凭据获取的 **HTTP 流程只有 native 这一份实现**，TS 侧只负责选域、缓存和业务编排，
+凭据获取的 **HTTP 流程只有 native 这一份实现**，TS 侧负责按作用域缓存并调用，
 不要自己发 xlogin / jump 请求或解析 JSONP。
 
-**取票顺序：OIDB 优先、本地 pt_login 兜底。** 本地快速登录端口
-（`xlogin` → `pt_get_uins` → `pt_get_st` → `jump` → `check_sig`）在账号安全等级
-不足 / 需要手机确认时会直接返回 `403`，且各平台监听情况不一；clientKey 走的
-OIDB `0x102a_1` 复用的是同机 QQ 已在维持的会话，更稳定、更普适。
+`skey` 与域无关。在线模式在 SSO 会话就绪后通过 OIDB `0x102a_1` 获取 ClientKey，
+执行一次 Web 跳转并缓存全局 `skey`。该跳转落在 QZone，只缓存 QZone 专属 CookieJar。
+跳转过程中拿到的 `p_skey` 不作为业务凭据返回。
 
-`ptFetchCredentials` 的三级链路：
+各域 `p_skey` 按需通过 OIDB `0x102a_0` 单独获取，在线模式没有 pt_login 回退。邮箱
+登录仍使用 QQ 客户端专用 delegateCode 换取 `sid`，`mail.qq.com` 提醒票据也只通过
+OIDB 获取，不回退到 pt_login。
 
-1. `clientKey`（OIDB `0x102a_1` 为主、本地端口兜底）→ ptlogin2 `jump`，沿途收下
-   整条 302 链的 cookie jar。这一级同时给出域无关的 `skey`、目标域的 `p_skey` 和
-   含风控 cookie 的完整 `cookie`。
-2. 本地 pt_login 端口跑完整登录流程（固定四域 / 邮箱）。
-3. OIDB `0x102a_0` 只取 `p_skey`（拿不到 `skey`，也没有风控 cookie）。
-
-任一级拿到 `p_skey` 即返回；全部失败时 `msg` 会**逐级累积**各自的失败原因，不再
-只报最后一步。未注入 / 未登记 `setSsoSession` 时第 1、3 级会立即报错（不是超时），
-此时只能靠第 2 级的本地端口。
+只读 / 本地档位可在「QQ 能力档位」中显式开启默认关闭的本地 pt_login 选项。只有在
+低于在线档位且开关已开启时，才探测端口并直接请求 skey 或目标域 p_skey。客户端
+跳转与 OIDB p_skey 获取不会互相回退。
 
 | JS 函数 | 参数 | 返回 | 说明 |
 | ---- | ---- | ---- | ---- |
-| `ptFetchCredentials(pid, uin, domain)` | `pid` / `uin` / 目标域 | `Promise<PtCredentialsResult>` | 三级链路（clientKey jump → 本地 ptlogin2 → OIDB `0x102a_0`），固定四域与任意域一致；邮箱域走第 2 / 3 级取面板 `p_skey`。 |
-| `ptFetchClientKey(pid, uin)` | `pid` / `uin` | `Promise<PtClientKeyResult>` | OIDB `0x102a_1` 优先，失败回退本机快速登录端口。 |
+| `ptFetchOidbPskey(pid, domain)` | `pid` / 域 | `Promise<PtFetchPskeyResult>` | 只发 OIDB `0x102a_0`，不做 pt_login 回退。 |
+| `ptFetchWebSkey(uin, clientKey, keyIndex)` | 账号与 OIDB ClientKey | `Promise<PtFetchWebSkeyResult>` | 执行一次 QZone Web 跳转，返回全局 skey 与 QZone CookieJar，不返回跳转中的 p_skey。 |
+| `ptFetchClientKey(pid, uin)` | `pid` / `uin` | `Promise<PtClientKeyResult>` | 只发 OIDB `0x102a_1`。 |
 | `ptFetchJumpUrl(pid, uin, landingUrl)` | `pid` / `uin` / https 落地页 | `Promise<PtJumpUrlResult>` | 生成一次性免登录跳转地址；`clientKey` 只应在本次点击使用。 |
-| `ptFetchMailSession(pid, uin)` | `pid` / `uin` | `Promise<PtMailSessionResult>` | 邮箱登录：优先使用客户端 delegateCode → `auth_type=7` → `sid`，兼容 ptlogin，并返回独立提醒票据 `panelPskey` 和可灌入 CookieJar 的 `cookie`。 |
+| `ptFetchMailSession(pid, uin)` | `pid` / `uin` | `Promise<PtMailSessionResult>` | 邮箱登录仅使用客户端 delegateCode → `auth_type=7` → `sid`，并通过 OIDB 获取独立提醒票据 `panelPskey`。 |
 
 **返回类型**
 
-- `PtCredentialsResult = { success; msg; skey; pskey; cookie; errorKind }`
+- `PtFetchPskeyResult = { success; msg; skey; pskey; cookie }`。pt_login 返回域专属 CookieJar；OIDB 返回的 `skey` 与 `cookie` 为空。
+- `PtFetchWebSkeyResult = { success; msg; skey; cookie }`
 - `PtClientKeyResult = { success; msg; clientKey; keyIndex; ttlSeconds }`
 - `PtJumpUrlResult = { success; msg; url; clientKey; keyIndex }`
 - `PtMailSessionResult = { success; msg; sid; panelPskey; cookie; errorKind }`
 
-`cookie` 是 native 在跳转链上收到的完整 Cookie 头（含 `pt4_token` / `RK` / `ptcz`
-等风控字段），调用方应优先原样发送；拿不到时才回退到 `uin/skey/p_uin/p_skey`
-四字段。`panelPskey` 是邮箱面板提醒专用票据，网页登录清掉 CookieJar 后仍需独立保留。
-`ptFetchSkey(port, uin)` / `ptFetchPskey(port, uin, domain)` 是底层兼容接口，
-新代码优先用 `ptFetchCredentials`。
+`ptFetchWebSkey.cookie` 只属于 QZone；`ptFetchPskey.cookie` 只属于所请求的域，
+不得跨域复用。`panelPskey` 是邮箱面板提醒专用票据，独立使用 `mail.qq.com` p_skey。
+`ptFetchSkey(port, uin)` / `ptFetchPskey(port, uin, domain)` 只用于低档位显式启用的
+pt_login 路径。
 
 ---
 
@@ -439,19 +435,19 @@ QQ 的签名集合**按平台不同**（Linux / Windows / macOS），`@weq/proto
 
 :::
 
-::: info 业务命令不在 native
+::: info OIDB 业务协议通常在 TypeScript
 
-clientKey / 下载 rkey / decryptKey / skey / p_skey / bkn 的请求构造与解析已经在
-`@weq/protocol` + `@weq/service`（`account/online_ticket.ts`）里实现，只通过上面的两个通用
-接口发包。新增「走后门业务」继续走 `sendOidbPacket` / `sendPacket` + TS schema，
-**不要为此改 native 引入新接口**。
+常规 OIDB 命令的请求构造与解析在 `@weq/protocol` + `@weq/service` 中实现，通过上面的通用
+接口发包。Web 凭据是例外，账号级 skey 跳转和按域 OIDB p_skey 由上文列出的 native 接口
+提供。新增常规 OIDB 业务继续走 `sendOidbPacket` / `sendPacket` + TS schema。
 
 :::
 
 ::: warning 唯一的例外是登录流程自己
 
 `quickLogin` / `qrLogin` 在换到 a2/d2/d2key 的那条连接上顺带发 `0xcde_2`（dbkey）与
-`0x102a_0`（`pskeyDomains` → `p_skey`，一域一轮，默认 `vip.qq.com` + `qzone.qq.com`）。
+`0x102a_0`（`pskeyDomains` → `p_skey`，一域一轮，默认 `vip.qq.com`、`qzone.qq.com`、
+`pd.qq.com`）。
 这两步必须在登录连接里完成（会话物料刚拿到、连接还热），所以留在 native；除此之外的业务
 命令一律走上面的通用接口，不要在 login 里继续加。
 
@@ -644,8 +640,8 @@ listProcessesWithModule(moduleHint: string): ProcessScanEntry[]
 4. **SQL 只读优先**：`executeSql` 注释明确“SELECT only recommended”；写接口存在且可用，但改动 QQ 运行时数据库前务必先备份。
 5. **`algo` 别假设**：QQ NT 各库、各客户端版本的 page/KDF HMAC 不固定。未知库一律先 `testDatabaseKey`，得到 `CipherAlgo` 再喂给其它函数；不要硬编码 `SHA1/SHA1`。
 6. **在线发包需先登记物料**：`sendOidbPacket` / `sendPacket` 的前提是「该 pid 已 `setSsoSession` 登记过、且物料来自在线 QQ」。
-7. **业务命令去 TS 找**：`clientKey` / rkey / decryptKey / skey / p_skey / bkn 见
-   `packages/protocol` 与 `packages/service/src/account/online_ticket.ts`，不要在 native 层重复实现。
+7. **常规 OIDB 业务命令去 TS 找**：见 `packages/protocol` 与 `packages/service`；Web 凭据接口见本页
+   §3.2，不要为这些接口另写第二套流程。
 8. **不要重复造轮子**：上面列的每一项 native 能力都已实现并经过验证。给 WeQ 加功能前，先在本页 / `packages/db` / `packages/protocol` 里找现成能力
 
 ---

@@ -251,7 +251,7 @@
 | 识别与转写 · 配置图中文字识别、语音转写及相关模型。 · [说明](./settings.md) · [说明 2](./voice-transcribe.md) | `settings.page.recognition` | 桌面、Web、Remote | 设置 / 聊天 / 识别与转写 | `get_ocr_status`、`ocr_image_text` |
 | 能力档位 | `settings.page.account` | 桌面、Web、Remote | 设置 / QQ / 能力档位 | — |
 | 长期授权 | `settings.page.long-term-authorization` | 桌面、Web | 设置 / 应用 / 长期授权 | — |
-| 凭据管理 · 查看 QQ 会话凭据与在线能力相关配置。 · [说明](./settings.md) | `settings.page.credentials` | 桌面、Web、Remote | 设置 / QQ / 凭据管理 | `get_web_tokens`、`get_client_key`、`get_download_rkeys`、`get_ptlogin_jump_url` |
+| 凭据管理 · 查看 QQ 会话凭据与在线能力相关配置，配置低档位 pt_login 凭据获取。 · [说明](./settings.md) | `settings.page.credentials` | 桌面、Web、Remote | 设置 / QQ / 凭据管理 | `get_web_tokens`、`get_client_key`、`get_download_rkeys`、`get_ptlogin_jump_url` |
 | 登录管理 | `settings.page.qq-accounts` | 桌面、Web | 设置 / QQ / 登录管理 | — |
 | WeQ 账号管理 · 查看和切换已配置的 QQ 账号与数据源。 · [说明](./settings.md) | `settings.page.accounts` | 桌面、Web、Remote | 设置 / 应用 / WeQ 账号管理 | `list_accounts`、`switch_account`、`select_open_account` |
 | 高级工具 | `settings.page.diagnostics` | 桌面、Web、Remote | 设置 / QQ / 高级工具 | — |
