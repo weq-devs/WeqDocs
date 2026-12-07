@@ -253,6 +253,7 @@
 | 群聊引用时自动 @ 对方 | `quote-auto-mention` | 引用自动提及 | 群聊引用时自动 @ 对方（全局） |
 | 斜杠表情快捷输入 | `slash-emoji-input` | 系统表情快捷搜索 | 斜杠表情快捷输入（全局） |
 | 无需回车即自动替换 | `slash-emoji-auto-replace` | 表情自动替换 | 无需回车即自动替换（全局） |
+| 输入联想表情 | `meme-suggest` | 关联表情联想、关键词联想表情 | 输入联想表情（全局） |
 | 按退格键移除引用 | `quote-backspace-remove` | 退格取消引用、Backspace | 按退格键移除引用（全局） |
 | 默认使用的字体 | `default-message-font` | 消息字体、发送字体、账号使用的字体、QQ 同款 | 默认使用的字体（全局） |
 | 隐藏正在输入状态 | `typing-status` | 向对方展示输入状态、默认发送正在输入状态、发送正在输入状态、输入状态、正在输入、打字状态 | 隐藏正在输入状态（全局）；隐藏正在输入状态的会话选择（当前账号） |
@@ -372,6 +373,7 @@
 | 启用推荐回复 | `suggestions-enabled` |  | 启用推荐回复（全局） |
 | 推荐回复模式 | `suggestions-mode` | 自动、手动 | 推荐模式（全局） |
 | 推荐回复 API 模型 | `suggestions-model` |  | 推荐模型（全局） |
+| 推荐回复思考强度 | `suggestions-effort` | 思考强度、reasoning_effort | 推荐思考强度（全局） |
 | 自己发送后推荐回复 | `suggestions-after-self` |  | 自己发送后推荐（全局） |
 | 启用回退内容 | `suggestions-fallback-enabled` |  | 启用回退内容（全局） |
 | 回退内容列表 | `suggestions-fallback-texts` |  | 回退内容列表（全局） |
@@ -381,6 +383,7 @@
 | 推荐候选数量上限 | `intent-tuning-suggestionCount` |  | 推荐候选数量上限（全局） |
 | 推荐目标长度（字） | `intent-tuning-suggestionTargetChars` |  | 推荐目标长度（字）（全局） |
 | 推荐 API 请求超时（秒） | `intent-tuning-suggestionApiTimeoutSeconds` |  | 推荐 API 请求超时（秒）（全局） |
+| 连发消息合并等待（秒） | `intent-tuning-suggestionDebounceSeconds` |  | 连发消息合并等待（秒）（全局） |
 | 同一消息推荐缓存（秒） | `intent-tuning-suggestionCacheSeconds` |  | 同一消息推荐缓存（秒）（全局） |
 | 最近推荐过期时间（分钟） | `intent-tuning-suggestionExpiryMinutes` |  | 最近推荐过期时间（分钟）（全局） |
 | 每会话保留的推荐轮数 | `intent-tuning-suggestionHistoryLimit` |  | 每会话保留的推荐轮数（全局） |
@@ -394,6 +397,7 @@
 | 意图感知模式 | `intent-mode` | 自动、手动 | 分析模式（全局） |
 | 意图感知运行方式 | `intent-engine` | 本地意图模型、运行方式 | 分析引擎（全局） |
 | 意图感知 API 模型 | `intent-api-model` | 服务商与模型、API 模型 | 分析模型（全局） |
+| 意图感知思考强度 | `intent-api-effort` | 思考强度、reasoning_effort | 分析思考强度（全局） |
 | 自己发送后分析 | `intent-after-self` |  | 自己发送后分析（全局） |
 | 分析缓存 | `intent-cache` | 清空并重算 |  |
 | 意图感知显示方式 | `intent-advanced` | 意图感知高级设置 |  |
@@ -420,6 +424,7 @@
 | 互动画像模式 | `profile-mode` | 自动、手动 | 画像模式（全局） |
 | 互动画像运行方式 | `profile-engine` | 运行方式 | 画像引擎（全局） |
 | 互动画像 API 模型 | `profile-api-model` | API 模型 | 画像模型（全局） |
+| 互动画像思考强度 | `profile-api-effort` | 思考强度、reasoning_effort | 画像思考强度（全局） |
 | 互动画像本地模型资源 | `profile-local-model` |  | 画像本地模型（全局） |
 | 互动画像统计范围 | `profile-advanced` | 互动画像高级设置 |  |
 | 画像推断温度 | `intent-tuning-profileTemperature` |  | 画像推断温度（全局） |
