@@ -20,7 +20,8 @@
 | 场景 | routingHead | contentHead | 备注 |
 | --- | --- | --- | --- |
 | 群聊 | `grp.groupCode` | `{ type: 1 }` | 不带 c2cCmd / subType，也不带时间戳 |
-| 私聊 | `c2c.{uin, uid}` | `{ type: 1, c2cCmd: 11 }` | 带 `ctrl.msgFlag`（Request field 12，Unix 秒） |
+| 有 UID 的纯文本私聊 | `c2c.uid` | `{ type: 1, subType: 0, c2cCmd: 0 }`（两个 0 显式编码） | 带 `syncCookie.msgFlag`（Request field 6，Unix 秒） |
+| 其余私聊 | `c2c.{uin, uid?}` | `{ type: 1, c2cCmd: 11 }` | 带 `ctrl.msgFlag`（Request field 12，Unix 秒） |
 | 群临时会话 | `grpTmp.{groupUin, toUid}` | `{ type: 1, subType: 0, c2cCmd: 0 }`（两个 0 **显式**上 wire） | 带 `syncCookie.msgFlag`（Request **field 6**，Unix 秒） |
 | 我的设备文本 | `trans0x211.{toUin: 本人QQ号, ccCmd: 7, uid: 本人真实UID}` | `{ type: 1, subType: 0 }` | 文本在 `messageBody.msgContent`，带 `ctrl.msgFlag`，不走好友 `c2c` 路由 |
 | 我的设备文件 | `trans0x211.{ccCmd: 7, devices, uid: 本人真实UID}` | `{ type: 1, subType: 0, c2cCmd: 0 }`（零值显式编码） | FTN 通知在 `msgContent`，不带 `ctrl`；`devices` 分别描述目的和本机终端 |
@@ -28,11 +29,15 @@
 群临时会话那两格是按真机抓包对齐的（2026-09-29，QQ NT 在群里发起临时会话）：同一份请求里
 `grpTmp` 的字段号是 **3 / 4**（不是网上常见的 1 / 2）、`contentHead` 把 `subType=0` 与
 `c2cCmd=0` 都写出来、时间戳落在 **field 6**（内容是 `08 <varint 秒>` 这么一小段 `{ msgFlag }`）。
-私聊那条仍是既有形状（`c2cCmd=11` + `ctrl`@12）：那是**验证过能发出去**的字节，且没有再抓过
-私聊包，所以两边**故意不一致**。实现见 `send-schemas.ts` 的 `SEND_CONTENT_HEAD_TEMP` /
+有 UID 的纯文本私聊同样显式写出两个零值，时间戳也放在 field 6。实现见
+`send-schemas.ts` 的 `SEND_CONTENT_HEAD_TEMP` /
 `SEND_SYNC_COOKIE` / `SEND_MESSAGE_REQUEST_TEMP`，以及 `send.ts` 的 `RoutingPlan.timestampField`。
 
 除设备会话外，消息体是 `messageBody.richText.elems[]` —— 一个 `Elem` 数组。
+
+有 UID 的纯文本私聊在正文前依次写入 `generalFlags(37)` 和气泡元素 `9`。
+QQ 的无字体和仅字体抓包都显式带 `37.16 = 0`，默认气泡带 `9.1 = 0`。
+默认字体原值 `37.19.15` 为 `0x10000`，发送已解析的字体时该字段写入对应原值。
 
 ### 空白正文与仅引用
 
