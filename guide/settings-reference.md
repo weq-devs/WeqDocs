@@ -284,6 +284,9 @@
 | 转录并发 | `voice-online-concurrency` |  | 转录并发（全局） |
 | OCR 前先筛图 | `ocr-prefilter-enabled` | 筛图开关、自动 OCR 筛图 | OCR 前先筛图（全局） |
 | OCR 时自动获取原图 | `ocr-auto-download-original` | 识别原图、OCR 下载原图 | OCR 时自动获取原图（全局） |
+| 图片消息自动 OCR | `ocr-auto-mode` | 自动 OCR、图片自动识别、自动识别缓存、MCP OCR 缓存 | 图片消息自动 OCR（全局） |
+| 指定会话收到时自动 OCR | `ocr-auto-received-targets` | 指定群自动 OCR、自动 OCR 范围、自动识别会话 | 指定会话收到时自动 OCR（当前账号） |
+| 包含图片表情 | `ocr-auto-include-stickers` | 表情自动 OCR、图片表情自动识别、sticker OCR | 包含图片表情（全局） |
 
 ## QQ
 
