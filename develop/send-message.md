@@ -155,7 +155,8 @@ GeneralFlags tag 19 是扩展 bytes，内部 tag 15 为 packed mobile_custom_fon
 发成另一款。QQ 账号字体那条通路保持原样：从历史找原值，找不到仍然不带、不猜高位。
 
 准备阶段（`prepareChatFont`）与真实请求共用 `resolveSendFont`。群聊通过
-`preparedChatFont` 将同一份 `{ fontId, fontId2Raw }` 带入请求和本地回显。
+`preparedChatFont` 将同一份 `{ fontId, fontId2Raw, fontSizeRaw? }` 带入请求和本地回显。
+群聊的字号特效与字体选款独立保存。启用特效时，主动选款在 tag 15 使用类型 2，低 16 位仍为交换字节序后的 itemId。账号字体沿用历史原值的类型位，没有 itemId 时以 `0x10000` 为基础编码。「大小字」把 tag 15 的最高字节设为 1。「特大字」把 tag 34 写为 2000，并清除 tag 15 的大小字标记。
 私聊在发送时按宿主设置取值，客户端的字体快照或 `dress` 字体字段不参与决策。
 `--enable-dress-tools` 的启用条件见
 [开发启动](./dev-startup.md)。
