@@ -153,7 +153,7 @@
 | 显示群成员等级 | `group-message-level` |  | 显示群成员等级（全局） |
 | 显示群成员头衔与身份 | `group-message-title` | 群主、管理员 | 显示群成员头衔与身份（全局） |
 | 聊天头像挂件 | `avatar-pendant` |  | 头像挂件（全局） |
-| 优先使用 QQ 秀替换头像 | `chat-qqshow` | 聊天 QQ 秀替换头像、QQ 秀 | QQ 秀头像（全局） |
+| 显示 QQ 秀头像 | `chat-qqshow` | 优先使用 QQ 秀替换头像、聊天 QQ 秀替换头像、QQ 秀 | QQ 秀头像（全局） |
 | 消息气泡 | `message-bubble` | 消息装扮（气泡/字体/挂件）、消息装扮、message-decoration、气泡 | 消息装饰（全局）；消息气泡（全局） |
 | 消息字体 | `message-font` | 聊天字体、字体 | 消息字体（全局） |
 | 文本消息自动渲染为 Markdown | `text-markdown` | 纯文本消息自动渲染为 Markdown、纯文本消息渲染 Markdown、富文本 | Markdown 文本（全局） |
