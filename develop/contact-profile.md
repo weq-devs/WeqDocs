@@ -30,7 +30,9 @@
 
 本人身份复用 `usePersonRelationship` 判断，页头和区域名称为「我的资料」；目录使用 `SELF_WORKSPACE_SECTIONS`，依次为个人资料、群内资料、个性展示、礼物墙，不显示「与我的关系」。礼物墙复用 `GiftWall` 的收发切换与游标分页，首次选中才挂载，不在个性装扮中保留入口；全局搜索通过 `self-profile` 目标和 `giftwall` 标签直达本人资料。他人资料另有「与我的关系」，不展示本人的礼物；不适用的旧标签回到个人资料。本人浏览器回归 `run-self-profile.mjs` 同时覆盖礼物墙的深浅主题、宽窄屏及收发切换。
 
-`ProfileDisclosure` 仅用于问答、本人编辑等仍需折叠的内容，收起保留现场并通过 `TabActivity` 暂停读取。互动画像随关系页直接挂载，不再折叠。`ProfileExtraDialog` 的教育和签名、共同群名单、项目历史使用显式锚点及 `presentation=popover`、`anchorPlacement=side`；QQ 秀展柜与本人头像历史同样支持锚点，保留原分页、互动与关闭行为。`ContactDressRow` 仅输出真实装扮素材，不复用带头像和 QQ 秀的个性主页舞台。
+`ProfileDisclosure` 仅用于问答、本人编辑等仍需折叠的内容，收起保留现场并通过 `TabActivity` 暂停读取。互动画像随关系页直接挂载，不再折叠。`ProfileExtraDialog` 的教育和签名、共同群名单、项目历史使用显式锚点及 `presentation=popover`、`anchorPlacement=side`；QQ 秀展柜与本人头像历史同样支持锚点，保留原分页、互动与关闭行为。`ContactDressRow` 仅输出真实装扮素材，不复用带头像和 QQ 秀的个性主页舞台；它按「类别 + 装扮名」排成网格，主三类（名片/挂件/浮屏）之外的点缀类别折叠成「+N」。
+
+个性装扮的数据源：`dressup.peerHome` 优先走毫秒级 SSO（`GetUserDressUsing`，按目标 uin 查服务端解析过的真实装扮，不需要 `vip.qq.com` 的 p_skey），只有 SSO 抛错（QQ 离线、风控、进程切换）才回退好友装扮 SSR 页。SSO 成功但一条都没有时**不回退**——那表示对方确实没设可解析的装扮。协议不返回气泡/字体/头像（服务端对他人恒回默认款，协议层已剔除），也不返回名片沉浸视频、头像与 SVIP 标记；名片视频仍按 itemId 猜测 `immersive/card/<id>/newPreview_<id>.mp4`。
 
 ### 项目级历史（展示暂撤下）
 
