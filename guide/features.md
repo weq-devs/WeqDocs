@@ -44,7 +44,7 @@
 | 触屏横滑引用 · 默认开启。向左滑动消息，松手引用并聚焦输入框。 · [说明](./chat-view.md#feature-messages.reply.touch) | `messages.reply.touch` | — | 需要账号与数据源、消息 | — |
 | 预览会话 · 在浮窗查看具体会话的本地记录，保留当前聊天与读状态。 · [说明](./chat-view.md#feature-messages.conversation.preview) | `messages.conversation.preview` | — | 从对应工作区打开；需要账号与数据源、会话 | — |
 | 我的设备 · 查看数据线会话，区分本机和其他设备的消息。 · [说明](./chat-view.md#feature-messages.devices) | `messages.devices` | — | 需要账号与数据源 | `list_dataline_conversations`、`get_dataline_messages` |
-| 标记已读或未读 · 按会话处理已读状态，手动未读保留提醒。 | `messages.unread` | — | 从对应工作区打开；需要账号与数据源、会话 | — |
+| 标记已读或未读 · 按会话处理已读状态，手动未读保留提醒。 | `messages.unread` | — | 从对应工作区打开；需要账号与数据源、会话 | `list_unread_conversations` |
 | 重要消息 · 在群聊中查看并定位提及、回复、文件等重要消息。 | `messages.important` | — | 从对应工作区打开；需要账号与数据源、群 | `find_people_who_mentioned` |
 | 发送消息 · 从输入区发送文本、媒体、文件和适用的卡片。 · [说明](./chat-view.md) | `messages.send` | — | 从对应工作区打开；需要账号与数据源、会话 | `send_text_message`、`send_media_message`、`send_file_message`、`send_rich_message` |
 | 语音转文字 · 从语音消息查看已有文字或发起转写。 · [说明](./voice-transcribe.md) | `messages.voice.transcribe` | — | 从对应工作区打开；需要账号与数据源、消息 | `transcribe_voice_message` |
@@ -55,7 +55,7 @@
 | 戳一戳 · 从会话中的轻互动入口戳指定联系人。 | `messages.poke` | — | 从对应工作区打开；需要账号与数据源、会话、联系人 | `send_poke` |
 | 查看合并转发 · 打开聊天记录卡片并查看其中的消息。 | `messages.forward.inspect` | — | 从对应工作区打开；需要账号与数据源、消息 | `get_forward_messages` |
 | 转发消息 · 选择目标后转发，可多选逐条转发或合并转发。 | `messages.forward.send` | — | 从对应工作区打开；需要账号与数据源、消息 | `send_forward_message` |
-| 撤回消息 · 在 QQ 在线且有相应权限时撤回适用的消息。 | `messages.recall` | — | 从对应工作区打开；需要账号与数据源、消息 | — |
+| 撤回消息 · 在 QQ 在线且有相应权限时撤回适用的消息。 | `messages.recall` | — | 从对应工作区打开；需要账号与数据源、消息 | `recall_message` |
 | 查看已撤回消息 · 查看符合当前防撤回设置且已有记录的撤回消息。 | `messages.recall.history` | — | 从对应工作区打开；需要账号与数据源、会话 | `list_recalled_messages`、`get_anti_recall_status` |
 | 编辑本地记录 · 从消息详情的正文中分段编辑本地消息。 | `messages.local-edit` | — | 从对应工作区打开；需要账号与数据源、消息 | — |
 | 本地删除消息 · 可恢复地删除本地消息，按实际来源处理数据库或缓存。 | `messages.local-delete` | — | 从对应工作区打开；需要账号与数据源、消息 | — |
@@ -300,6 +300,7 @@
 | `search_in_conversation` | 可注册 | 可注册 | 可注册 | `messages.history.search` |
 | `find_people_who_mentioned` | 可注册 | 可注册 | 可注册 | `messages.important` |
 | `list_conversations` | 可注册 | 可注册 | 可注册 | `messages.inbox` |
+| `list_unread_conversations` | 可注册 | 可注册 | 可注册 | `messages.unread` |
 | `get_messages` | 可注册 | 可注册 | 可注册 | `messages.inbox` |
 | `list_groups` | 可注册 | 可注册 | 可注册 | `contacts.directory` |
 | `list_buddies` | 可注册 | 可注册 | 可注册 | `contacts.directory` |
@@ -326,7 +327,7 @@
 | `get_period_overview` | 可注册 | 可注册 | 可注册 | `analysis.activity-period` |
 | `compare_periods` | 可注册 | 可注册 | 可注册 | `analysis.activity-period` |
 | `get_messages_by_date` | 可注册 | 可注册 | 可注册 | `messages.history.search` |
-| `export_conversation` | — | — | 可注册 | `export.chat-history` |
+| `export_conversation` | 授权后按需 | — | 可注册 | `export.chat-history` |
 | `get_anti_recall_status` | 可注册 | 可注册 | 可注册 | `messages.recall.history`、`setting:anti-recall` |
 | `set_anti_recall` | — | — | 可注册 | `setting:anti-recall` |
 | `list_recalled_messages` | 可注册 | 可注册 | 可注册 | `messages.recall.history` |
@@ -352,6 +353,7 @@
 | `execute_sql` | — | — | 可注册 | `setting:database-manager` |
 | `list_databases` | 可注册 | 可注册 | 可注册 | `setting:database-manager` |
 | `list_db_tables` | 可注册 | 可注册 | 可注册 | `setting:database-manager` |
+| `sample_db_table` | 授权后按需 | — | 可注册 | `setting:database-manager` |
 | `get_db_columns` | 可注册 | 可注册 | 可注册 | `setting:database-manager` |
 | `query_sqlite_file` | — | — | 可注册 | `setting:database-manager` |
 | `decrypt_database` | — | — | 可注册 | `export.database` |
@@ -369,6 +371,7 @@
 | `send_rich_message` | 授权后按需 | — | 可注册 | `messages.send` |
 | `send_forward_message` | 授权后按需 | — | 可注册 | `messages.forward.send` |
 | `send_poke` | 授权后按需 | — | 可注册 | `messages.poke` |
+| `recall_message` | 授权后按需 | — | 可注册 | `messages.recall` |
 | `set_message_reaction` | 授权后按需 | — | 可注册 | `messages.reaction` |
 | `get_group_honor` | 可注册 | 可注册 | 可注册 | `groups.honor` |
 | `get_group_albums` | 可注册 | 可注册 | 可注册 | `groups.albums` |
@@ -413,6 +416,7 @@
 | `list_saved_analysis_reports` | 按需 | 按需 | 按需 | `analysis.saved-reports` |
 | `get_contact_online_status` | 按需 | 按需 | 按需 | `contacts.profile` |
 | `get_qzone_post_interactions` | 按需 | 按需 | 按需 | `qzone.post.interactions` |
+| `list_qzone_album_photos` | 按需 | 按需 | 按需 | `qzone.self-albums` |
 | `get_qzone_album_media` | 按需 | 按需 | 按需 | `qzone.self-albums` |
 
 ## OneBot 能力索引
