@@ -94,7 +94,7 @@ QQ 会**同时写一份「被撤回者」副本和一份「撤回者」副本**�
 | 值 | 名称 | 说明 |
 | -- | ---- | ---- |
 | 0 | KUNKNOWN | 占位（未观测） |
-| 1 | KMEMBERADD | **成员入群**：user1 是新成员，user2 是邀请人（无邀请人时 QQ 只写 user1） |
+| 1 | KMEMBERADD | **成员入群**：user1 是新成员，user2 是操作人。已有样本中操作人为入群审核人；无操作人时 QQ 只写 user1。邀请入群也可通过 XML 灰条表达 |
 | 2 | KDISBANDED | 群已解散 |
 | 3 | KQUITTE | **成员被移出群聊**：user1Nick 是操作者昵称，user2Uid 是被移出者 |
 | 4 | KCREATED | 群创建成功（未观测） |
