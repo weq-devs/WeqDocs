@@ -22,9 +22,9 @@ WeQ 内置一个 **MCP（Model Context Protocol）服务器**，让外部 AI 客
 
 - **不授权**：客户端无法访问该账号的这份数据源。
 - **只读**：客户端可以查询这份数据源，查询仍可能访问 QQ 在线接口。
-- **读取和操作**：客户端还可以用 `call_capability` 执行已登记的 QQ 操作，例如发送文本、管理群或更新空间内容。
+- **读取和操作**：客户端还可以用 `call_capability` 执行已登记的 QQ 操作，例如发送文本／图片／视频／语音／文件／富消息与合并转发、管理群或更新空间内容。
 
-静态备份只提供「不授权」和「只读」。「读取和操作」适用于已登记的 QQ 操作，宿主命令、任意文件、凭据、SQL 与支付操作没有接入该授权。
+静态备份只提供「不授权」和「只读」。「读取和操作」适用于已登记的 QQ 操作，宿主命令、凭据、SQL 与支付操作没有接入该授权。
 
 为默认令牌设置账号权限后，从「连接信息」复制默认令牌或客户端配置。默认令牌生成后会显示「创建令牌」，可为不同客户端设置各自的权限。客户端使用有会话的 Streamable HTTP。
 
@@ -75,7 +75,11 @@ WeQ 内置一个 **MCP（Model Context Protocol）服务器**，让外部 AI 客
 
 `get_chat_image_file` 用 `kind`、`conv`、`msgId`、`imageIndex`（从 0 数图片元素）读取本机图片路径。缺少原图时沿 WeQ 已配置的下载链路尝试补图，失败可返回已缓存的缩略图。`variant` 区分 `original` 与 `thumbnail`，找不到返回 `found: false`。路径在 WeQ 主机上；该工具不调用 OCR 或视觉模型。
 
-`get_message_details` 在 `includePayload: true` 时可回查回复引用。若在同一会话的本地记录中唯一定位到原消息，回复元素的 `payload.original` 返回 `msgId`、`msgSeq`、`sendTime`（Unix 秒），均为字符串。用同一个 `kind`、`conv` 和 `original.msgId` 读取原消息；`payload.origMsgId` 是 QQ 的引用字段，不能当作消息主键。没有 `original` 时，`quoteText` 只是引文预览，不会联网补拉。
+`get_message_details` 在 `includePayload: true` 时可回查回复引用，并对常见 Ark 卡片提取标题、来源与摘要。若在同一会话的本地记录中唯一定位到原消息，回复元素的 `payload.original` 返回 `msgId`、`msgSeq`、`sendTime`（Unix 秒），均为字符串。用同一个 `kind`、`conv` 和 `original.msgId` 读取原消息；`payload.origMsgId` 是 QQ 的引用字段，不能当作消息主键。没有 `original` 时，`quoteText` 只是引文预览，不会联网补拉。
+
+`get_message_details` 默认 `includeDecoration: true` 附带该消息在本地列 `40801` 记录的装扮信息（气泡、字体、挂件、字体原始值与字号特效），并在 `reactions` 中保留贴表情类型（`emojiType` / `emojiTypeLabel`）。
+
+`fetch_history_window` 支持按会话与 `msgSeq` 窗口在线拉取漫游历史（单次最多约 30 条，结果写入漫游缓存），私聊支持传 `uid` 或 QQ 号。`list_buddies` / `search_buddies` 附带好友分组名称 `categoryName`，`list_groups` / `search_groups` / `get_group_info` 附带当前账号群内角色 `selfRole`，`get_group_essence` 传 `online: true` 可在线分页拉取实时群精华与正文摘要。
 
 ## 5. 功能目录
 
@@ -105,12 +109,12 @@ WeQ 内置一个 **MCP（Model Context Protocol）服务器**，让外部 AI 客
 
 例如可按关键词 `search_global_content` 查找当前账号的应用搜索，再按类别查找 `file`、`qzone` 或 `mailMessage`。传 `sources: ["assistant"]` 与 `category: "chatRecord"` 可查助手记录。搜索使用 WeQ 的现有索引和当前数据源范围。
 
-OneBot 来源需要当前在线账号已经启用 [OneBot](./onebot-cc-connect.md)。它沿用 daemon 的实际注册、参数校验与回执，同一个动作是否上线取决于当前后端。精简地址无需再配置外部 OneBot HTTP 地址或令牌。只有文本参数的 QQ 消息、公告和说说可经 MCP 发送或发布。需要向宿主提交文件的动作仍沿用原 OneBot 客户端。遇到写入结果不确定时，先查实际状态再决定是否重试。
+OneBot 来源需要当前在线账号已经启用 [OneBot](./onebot-cc-connect.md)。它沿用 daemon 的实际注册、参数校验与回执，同一个动作是否上线取决于当前后端。精简地址无需再配置外部 OneBot HTTP 地址或令牌。在账号授予「读取和操作」权限后，可通过 WeQ 能力调用 `send_file_message` / `send_media_message` / `send_rich_message` / `send_forward_message` 或 OneBot `upload_private_file` / `upload_group_file` 发送本地文件与富媒体；`send_msg`、`send_qzone_msg` 和 `_send_group_notice` 仍保持纯文本参数校验。遇到写入结果不确定时，先查实际状态再决定是否重试。
 
 ## 6. QQ 邮箱
 
 - `list_mail_folders` 列出文件夹。`list_mail_messages` 按文件夹从第 0 页起查询；传 `keyword` 时走 QQ 邮箱在线搜索，不限于该文件夹。
-- `get_mail_message` 按 `id` 预览邮件详情，保留未读状态。会话邮件先返回子邮件列表。`bodyAvailable: false` 表示 QQ 的简要详情未提供正文，可查看 `snippet` 或在邮箱中打开。可用的附件会附下载 ID。提供正文时，传 `linkHosts: ["example.com"]` 可提取指定主机的 HTTPS 链接。
+- `get_mail_message` 默认 `allowMarkRead: false` 仅预览邮件详情并保留未读状态；若简要详情返回 `bodyAvailable: false` 且需要完整正文，可显式传 `allowMarkRead: true` 调用完整正文接口（QQ 邮箱服务端可能将未读邮件标为已读）。会话邮件先返回子邮件列表。可用的附件会附下载 ID。提供正文时，传 `linkHosts: ["example.com"]` 可提取指定主机的 HTTPS 链接。
 - `download_mail_attachment` 按附件 `id` 返回 `downloadPath`，客户端对同一个 MCP 服务地址发起 `GET`，并在请求头携带同一个 Bearer 令牌。支持已知大小且不超过 64 MiB 的文件；工具不写客户端磁盘，其他附件可在 QQ 邮箱界面下载。
 
 邮件工具复用当前账号的 WeQ 邮箱连接，无法访问时报告实际错误，不从聊天里的邮箱提醒猜正文。切换账号后，旧附件 ID 不再可用。
@@ -132,6 +136,7 @@ OneBot 来源需要当前在线账号已经启用 [OneBot](./onebot-cc-connect.m
 - 读取私聊或群聊消息时设 `includeIds: true`，把同一个 `kind`、`conv` 和 `msgId` 传给 `download_chat_file`（普通附件）、`download_chat_voice`（WAV）或 `download_chat_video`（视频原片）。同一消息有多个同类元素时，用从 0 开始的 `fileIndex`、`voiceIndex` 或 `videoIndex`，默认取第一个。本地缺文件时复用 WeQ 已有的在线链路。
 - 用同一个 MCP 服务地址和 Bearer 令牌对返回的 `downloadPath` 发起 `GET`。路径在 5 分钟内有效，切换账号后失效。每个文件上限 64 MiB；视频不可用时不会用封面代替原片。
 - `transcribe_voice_message` 用 WeQ 已安装的本地模型转写已缓存的聊天语音。结果只返回本次调用，不写回 QQ 聊天记录。
+- `ocr_image_text` 对指定聊天消息中的图片执行文字识别（在线优先、本地 PP-OCR 兜底，复用识别缓存）；外部 MCP 仅支持按聊天消息定位，不接受本机任意文件路径。
 - `get_forward_messages` 优先读取本地合并转发缓存。传入 `kind`、`msgId` 和对应的 `conv` 后，在没有缓存时可从该消息在线补拉；只传 `kind` 和 `msgId` 仍只查本地。
 
 ---
