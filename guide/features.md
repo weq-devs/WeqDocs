@@ -341,7 +341,7 @@
 | `transcribe_voice_message` | 可注册 | 可注册 | 可注册 | `messages.voice.transcribe` |
 | `analyze_chat_image` | 可注册 | 可注册 | 可注册 | `assistant.message-image` |
 | `get_ocr_status` | 可注册 | 可注册 | 可注册 | `settings.page.recognition` |
-| `ocr_image_text` | — | — | 可注册 | `settings.page.recognition` |
+| `ocr_image_text` | 可注册 | 可注册 | 可注册 | `settings.page.recognition` |
 | `list_dataline_conversations` | 可注册 | 可注册 | 可注册 | `messages.devices` |
 | `get_dataline_messages` | 可注册 | 可注册 | 可注册 | `messages.devices` |
 | `list_guild_direct_sessions` | 可注册 | 可注册 | 可注册 | `channels.direct-messages` |
@@ -360,14 +360,14 @@
 | `get_download_rkeys` | — | — | 可注册 | `settings.page.credentials` |
 | `get_ptlogin_jump_url` | — | — | 可注册 | `settings.page.credentials` |
 | `get_peer_stats` | 可注册 | 可注册 | 可注册 | `contacts.profile` |
-| `get_qq_show_url` | — | — | 可注册 | `contacts.profile` |
-| `get_flash_share_link` | — | — | 可注册 | `messages.flash.share` |
-| `fetch_history_window` | — | — | 可注册 | `messages.history.search` |
+| `get_qq_show_url` | 可注册 | 可注册 | 可注册 | `contacts.profile` |
+| `get_flash_share_link` | 可注册 | 可注册 | 可注册 | `messages.flash.share` |
+| `fetch_history_window` | 可注册 | 可注册 | 可注册 | `messages.history.search` |
 | `send_text_message` | 授权后按需 | — | 可注册 | `messages.send` |
-| `send_media_message` | — | — | 可注册 | `messages.send` |
-| `send_file_message` | — | — | 可注册 | `messages.send` |
-| `send_rich_message` | — | — | 可注册 | `messages.send` |
-| `send_forward_message` | — | — | 可注册 | `messages.forward.send` |
+| `send_media_message` | 授权后按需 | — | 可注册 | `messages.send` |
+| `send_file_message` | 授权后按需 | — | 可注册 | `messages.send` |
+| `send_rich_message` | 授权后按需 | — | 可注册 | `messages.send` |
+| `send_forward_message` | 授权后按需 | — | 可注册 | `messages.forward.send` |
 | `send_poke` | 授权后按需 | — | 可注册 | `messages.poke` |
 | `set_message_reaction` | 授权后按需 | — | 可注册 | `messages.reaction` |
 | `get_group_honor` | 可注册 | 可注册 | 可注册 | `groups.honor` |
@@ -425,7 +425,7 @@
 | 联系人 (`contact`) | 7 | 0 | 0 |
 | 群管理 (`group-admin`) | 6 | 21 | 2 |
 | 互动 (`interaction`) | 0 | 7 | 0 |
-| 群文件 (`group-file`) | 5 | 8 | 2 |
+| 群文件 (`group-file`) | 5 | 10 | 0 |
 | 扩展 (`extended`) | 17 | 13 | 4 |
 | 闪传 (`flash-transfer`) | 6 | 4 | 2 |
 | 二级扩展 (`l2-extra`) | 6 | 0 | 2 |
