@@ -347,6 +347,7 @@
 | --- | --- | --- | --- |
 | Protobuf / JCE 逆向 | `protocol-reverse` |  |  |
 | 记录 UDP 流量 | `call-udp-trace` | udp 抓包、pcapng、通话抓包 | 记录 UDP 流量（全局） |
+| 导出账号 .env | `account-env-export` | 测试配置、数据库密钥导出 |  |
 | 签名器（wrapper.node） | `signer-status` |  |  |
 | QQNT 抓包 | `qqnt-capture` | ntqq 抓包 |  |
 
