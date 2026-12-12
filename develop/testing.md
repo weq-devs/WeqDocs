@@ -215,7 +215,7 @@ HTML 导出图片比例可运行 `node apps/desktop/test/browser/run-export-imag
 - **断言别复制常量的字面量**。`scupdate.test.ts` 曾把 QQ 版本号写死成 `'8.8.17.5770'`，
   src 里升到 `9.3.5.37250` 后测试就成了假警报。要断言就 import 那个常量。
 - **拿「未声明字段」举例时挑个远离已用区间的 tag**。`registry.test.ts` 曾用 tag 47608 当
-  未知字段，后来 47608 被建模成 `faceFlag47608`，测试就炸了。
+  未知字段，后来 47608 被建模成 `surpriseId`，测试就炸了。
 
 ---
 
